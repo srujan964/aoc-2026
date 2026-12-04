@@ -1,7 +1,7 @@
 use std::{collections::HashMap, time::Instant};
 
 use anyhow::Result;
-use aoc_2026::read_input;
+use aoc_2026::{as_string, read_input};
 
 fn most_and_least_common(data: &str) -> (u64, u64) {
     let mut map: HashMap<&str, u32> = HashMap::new();
@@ -38,8 +38,7 @@ fn most_and_least_common(data: &str) -> (u64, u64) {
 }
 
 fn main() -> Result<()> {
-    let data: String = read_input("day1.txt")
-        .map(|buf| String::from_utf8(buf).expect("input needs to be valid utf8"))?;
+    let data: String = read_input("day1.txt").and_then(as_string)?;
 
     let timer = Instant::now();
     let (p1, p2) = most_and_least_common(&data);
